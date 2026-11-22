@@ -1,0 +1,21 @@
+@model OlomShop.Models.Product;
+
+<h1>تفاصيل منتج</h1>
+
+<div class="row mb-4">
+    <div class="col-md-3">اسم المنتج</div>
+    <div class="col-md-9">@Model.Name</div>
+
+    <div class="col-md-3">سعر المنتج</div>
+    <div class="col-md-9">@Model.Price ريال</div>
+
+    <div class="col-md-3">تفاصيل المنتج</div>
+    <div class="col-md-9">@Model.Description</div>
+
+    <div class="col-md-3">توفر المنتج</div>
+    <div class="col-md-9">@(Model.InStock? "متوفر": "غير متوفر")</div>
+</div>
+
+<a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">تعديل</a>
+<a asp-action="Index" class="btn btn-primary">تراجع</a>
+<a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-danger">حذف</a>

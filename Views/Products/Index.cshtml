@@ -1,0 +1,30 @@
+@model IEnumerable<OlomShop.Models.Product>;
+
+<h1>المنتجات</h1>
+<a class="btn btn-primary" asp-action="Create">إضافة منتج</a>
+<table class="table">
+    <thead>
+        <tr>
+            <th>اسم المنتج</th>
+            <th>سعر المنتج</th>
+            <th>وصف المنتج</th>
+            <th>توفر المنتج</th>
+            <th>الإجراءات</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var p in Model)
+        {    
+        <tr>
+            <td><a asp-action="Details" asp-route-id="@p.Id">@p.Name</a></td>
+            <td>@p.Price ريال</td>
+            <td>@p.Description</td>
+            <td>@(p.InStock ? "متوفر" : "غير متوفر")</td>
+            <td>
+                <a class="btn btn-primary" asp-action="Edit" asp-route-id="@p.Id">تعديل</a>
+                <a class="btn btn-danger" asp-action="Delete" asp-route-id="@p.Id">حذف</a>
+            </td>
+        </tr>
+        }
+    </tbody>
+</table>
