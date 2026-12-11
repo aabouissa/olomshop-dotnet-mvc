@@ -70,22 +70,20 @@ namespace OlomShop.Controllers
         // Update item
         public async Task<IActionResult> Edit(int? id)
         {
-            if(id == null) return NotFound();
+            if (id == null) return NotFound();
 
             var product = await _db.Products.FindAsync(id);
-            if (product is null) return NotFound();
+            if (product == null) return NotFound();
+            if (!CanManage(product)) return Forbid();   // صفحة Access Denied
 
-            if (!CanManage(product)) return Forbid();           // Access denied
-
-            ViewBag.Categories = new SelectList(_db.Categories, "id", "Name", product.CategoryId);
-
+            ViewBag.Categories = new SelectList(_db.Categories, "Id", "Name", product.CategoryId);
             return View(product);
         }
 
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(int id, 
-        [Bind("Id, Name, Description, CategoryId")] Product product)
+        [Bind("Id,Name,Price,Description,CategoryId,InStock")] Product product)
         {
             if (id != product.Id) return BadRequest();
             var existing = await _db.Products.FindAsync(id);
@@ -103,8 +101,8 @@ namespace OlomShop.Controllers
             existing.Price = product.Price;
             existing.Description = product.Description;
             existing.CategoryId = product.CategoryId;
+            existing.InStock = product.InStock;
 
-            _db.Products.Update(product);
             await _db.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
         }
