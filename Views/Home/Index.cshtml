@@ -2,7 +2,253 @@
     ViewData["Title"] = "Home Page";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="container py-4" dir="rtl">
+    <div class="row mb-4">
+        <div class="col-md text-center">
+            <h1 class="display-4">مرحبا في متجر علوم!</h1>
+        </div>
+    </div>
+
+    <section>
+        <h2 class="my-4 p-2">إعداد بيئة العمل وتثبيت المتطلبات</h2>
+        <ul>
+            <li class="mb-3">
+                <div class="mb-2">لتثبيت الـ .NET على توزيعة Fedora:</div>
+                <div class="code-card rounded-3 overflow-hidden shadow-sm border">
+                    <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
+                        <span class="code-lang small fw-semibold">code</span>
+                        <button type="button"
+                                class="btn btn-sm copy-btn d-inline-flex align-items-center gap-1"
+                                onclick="copyCode(this)">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 16 16">
+                                <path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1h1a1 1 0 0 1 1 1V14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1h1v-1z"/>
+                                <path d="M9.5 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5h3zm-3-1A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3z"/>
+                            </svg>
+                            <span class="copy-text">Copy</span>
+                        </button>
+                    </div>
+                    <pre class="code-body m-0 p-3"><code class="float-start">sudo dnf install dotnet-sdk-11.0</code></pre>
+                </div>
+            </li>
+            <li class="mb-3">
+                <div class="mb-2">تعتمد .NET على حزم Linux متنوعة لتوفير وظائف مختلفة. الحزم التالية مطلوبة:</div>
+                <div class="code-card rounded-3 overflow-hidden shadow-sm border">
+                    <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
+                        <span class="code-lang small fw-semibold">code</span>
+                        <button type="button"
+                                class="btn btn-sm copy-btn d-inline-flex align-items-center gap-1"
+                                onclick="copyCode(this)">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 16 16">
+                                <path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1h1a1 1 0 0 1 1 1V14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1h1v-1z"/>
+                                <path d="M9.5 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5h3zm-3-1A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3z"/>
+                            </svg>
+                            <span class="copy-text">Copy</span>
+                        </button>
+                    </div>
+                    <pre class="code-body m-0 p-3"><code class="float-start">sudo dnf install -y glibc libgcc ca-certificates openssl-libs libstdc++ libicu tzdata krb5-libs zlib</code></pre>
+                </div>
+            </li>
+            <li class="mb-3">
+                <div class="mb-2">لتثبيت محرر الأكواد Visual Studio Code على توزيعة Fedor، يتم استيراد المستودعات وإضافتها:</div>
+                <div class="code-card rounded-3 overflow-hidden shadow-sm border">
+                    <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
+                        <span class="code-lang small fw-semibold">code</span>
+                        <button type="button"
+                                class="btn btn-sm copy-btn d-inline-flex align-items-center gap-1"
+                                onclick="copyCode(this)">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 16 16">
+                                <path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1h1a1 1 0 0 1 1 1V14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1h1v-1z"/>
+                                <path d="M9.5 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5h3zm-3-1A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3z"/>
+                            </svg>
+                            <span class="copy-text">Copy</span>
+                        </button>
+                    </div>
+                    <pre class="code-body m-0 p-3"><code class="float-start">sudo rpm --import https://packages.microsoft.com/keys/microsoft.asc && echo -e "[code]\nname=Visual Studio Code\nbaseurl=https://packages.microsoft.com/yumrepos/vscode\nenabled=1\nautorefresh=1\ntype=rpm-md\ngpgcheck=1\ngpgkey=https://packages.microsoft.com/keys/microsoft.asc" | sudo tee /etc/yum.repos.d/vscode.repo > /dev/null</code></pre>
+                </div>
+            </li>
+            <li class="mb-3">
+                <div class="mb-2">لتحديث ذاكرة التخزين المؤقت للحزم وتثبيت V.S. Codeالحزمة باستخدام dnf على نظام Fedora:</div>
+                <div class="code-card rounded-3 overflow-hidden shadow-sm border">
+                    <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
+                        <span class="code-lang small fw-semibold">code</span>
+                        <button type="button"
+                                class="btn btn-sm copy-btn d-inline-flex align-items-center gap-1"
+                                onclick="copyCode(this)">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 16 16">
+                                <path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1h1a1 1 0 0 1 1 1V14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1h1v-1z"/>
+                                <path d="M9.5 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5h3zm-3-1A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3z"/>
+                            </svg>
+                            <span class="copy-text">Copy</span>
+                        </button>
+                    </div>
+                    <pre class="code-body m-0 p-3"><code class="float-start">sudo dnf install --refresh code</code></pre>
+                </div>
+            </li>
+            <li class="mb-3">
+                <div class="mb-2">سنحتاج للإضافات التالية لتساعدنا أثناء عملية التطوير باستخدام V.S. Code وهي: C# Dev Kit, C# Extension, IntelliCode for C# Dev Kit، ويمكنك تثبيتهم من الواجهة الرسومية للبرنامج من قسم الإضافات أو من خلال الأمر التالي في الطرفية:</div>
+                <div class="code-card rounded-3 overflow-hidden shadow-sm border">
+                    <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
+                        <span class="code-lang small fw-semibold">code</span>
+                        <button type="button"
+                                class="btn btn-sm copy-btn d-inline-flex align-items-center gap-1"
+                                onclick="copyCode(this)">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 16 16">
+                                <path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1h1a1 1 0 0 1 1 1V14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1h1v-1z"/>
+                                <path d="M9.5 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5h3zm-3-1A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3z"/>
+                            </svg>
+                            <span class="copy-text">Copy</span>
+                        </button>
+                    </div>
+                    <pre class="code-body m-0 p-3"><code class="float-start">code --install-extension ms-dotnettools.csdevkit --install-extension ms-dotnettools.csharp --install-extension ms-dotnettools.vscodeintellicode-csharp</code></pre>
+                </div>
+            </li>
+
+            <li class="mb-3">
+                <div class="mb-2">تثبيت Entity Framework على مستوى نظام التشغيل:</div>
+                <div class="code-card rounded-3 overflow-hidden shadow-sm border">
+                    <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
+                        <span class="code-lang small fw-semibold">code</span>
+                        <button type="button"
+                                class="btn btn-sm copy-btn d-inline-flex align-items-center gap-1"
+                                onclick="copyCode(this)">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 16 16">
+                                <path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1h1a1 1 0 0 1 1 1V14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1h1v-1z"/>
+                                <path d="M9.5 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5h3zm-3-1A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3z"/>
+                            </svg>
+                            <span class="copy-text">Copy</span>
+                        </button>
+                    </div>
+                    <pre class="code-body m-0 p-3"><code class="float-start">dotnet tool install --global dotnet-ef</code></pre>
+                </div>
+            </li>
+
+            <li class="mb-3">
+                <div class="mb-2">ثم نقوم بكتابة الأمر التالي:</div>
+                <div class="code-card rounded-3 overflow-hidden shadow-sm border">
+                    <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
+                        <span class="code-lang small fw-semibold">code</span>
+                        <button type="button"
+                                class="btn btn-sm copy-btn d-inline-flex align-items-center gap-1"
+                                onclick="copyCode(this)">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 16 16">
+                                <path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1h1a1 1 0 0 1 1 1V14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1h1v-1z"/>
+                                <path d="M9.5 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5h3zm-3-1A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3z"/>
+                            </svg>
+                            <span class="copy-text">Copy</span>
+                        </button>
+                    </div>
+                    <pre class="code-body m-0 p-3"><code class="float-start">echo 'export PATH="$PATH:/home/username/ .dotnet/tools"' >> ~/.bashrc</code></pre>
+                </div>
+            </li>
+
+            <li class="mb-3">
+                <div class="mb-2">لتفعيل التحديث الذي تم في ملف .bashrc ننفذ الأمر التالي:</div>
+                <div class="code-card rounded-3 overflow-hidden shadow-sm border">
+                    <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
+                        <span class="code-lang small fw-semibold">code</span>
+                        <button type="button"
+                                class="btn btn-sm copy-btn d-inline-flex align-items-center gap-1"
+                                onclick="copyCode(this)">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 16 16">
+                                <path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1h1a1 1 0 0 1 1 1V14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1h1v-1z"/>
+                                <path d="M9.5 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5h3zm-3-1A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3z"/>
+                            </svg>
+                            <span class="copy-text">Copy</span>
+                        </button>
+                    </div>
+                    <pre class="code-body m-0 p-3"><code class="float-start">source ~/.bashrc</code></pre>
+                </div>
+            </li>
+
+            <li class="mb-3">
+                <div class="mb-2">إضافة الحزم أو Packages إلى المشروع الحالي: </div>
+                <div class="code-card rounded-3 overflow-hidden shadow-sm border">
+                    <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
+                        <span class="code-lang small fw-semibold">code</span>
+                        <button type="button"
+                                class="btn btn-sm copy-btn d-inline-flex align-items-center gap-1"
+                                onclick="copyCode(this)">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 16 16">
+                                <path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1h1a1 1 0 0 1 1 1V14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1h1v-1z"/>
+                                <path d="M9.5 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5h3zm-3-1A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3z"/>
+                            </svg>
+                            <span class="copy-text">Copy</span>
+                        </button>
+                    </div>
+                    <pre class="code-body m-0 p-3"><code class="float-start">
+                        dotnet add package Microsoft.EntityFrameworkCore.Sqlite
+                        dotnet add package Microsoft.EntityFrameworkCore.Design
+                    </code></pre>
+                </div>
+            </li>
+
+
+        </ul>
+    </section>
 </div>
+
+<style>
+    .code-card {
+        background-color: #1e1f20;
+        border-color: #333537 !important;
+        font-family: 'Fira Code', 'JetBrains Mono', Consolas, monospace;
+    }
+
+    .code-header {
+        background-color: #282a2c;
+        color: #c4c7c5;
+        border-bottom: 1px solid #333537;
+        font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    .code-body {
+        color: #e3e3e3;
+        font-size: 0.95rem;
+        overflow-x: auto;
+    }
+
+    .copy-btn {
+        color: #c4c7c5;
+        background: transparent;
+        border: none;
+        padding: 2px 8px;
+        border-radius: 6px;
+        transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .copy-btn:hover {
+        background-color: #37393b;
+        color: #ffffff;
+    }
+
+    .copy-btn.copied {
+        color: #81c995;
+    }
+
+    pre{
+        text-align: left;
+    }
+</style>
+
+@section Scripts {
+    <script>
+        async function copyCode(button) {
+            const codeCard = button.closest('.code-card');
+            const codeText = codeCard.querySelector('pre code').innerText.trim();
+            const label = button.querySelector('.copy-text');
+
+            try {
+                await navigator.clipboard.writeText(codeText);
+                button.classList.add('copied');
+                label.textContent = 'Copied!';
+
+                setTimeout(() => {
+                    button.classList.remove('copied');
+                    label.textContent = 'Copy';
+                }, 2000);
+            } catch (err) {
+                label.textContent = 'Failed';
+            }
+        }
+    </script>
+}
