@@ -22,4 +22,8 @@ public class Product
     [Display(Name = "حالة التوفر")]
     public bool InStock { get; set; }
 
+    [Display(Name = "الفئة")]
+    public int CategoryId { get; set; }
+    public Category? Category { get; set; }
+
 }
